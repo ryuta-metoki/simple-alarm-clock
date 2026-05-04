@@ -9,8 +9,8 @@
 <body>
   <div class="container">
     <nav class="nav">
-      <a href="index.html" class="nav-link active">⏰ アラーム</a>
-      <a href="stopwatch.html" class="nav-link">⏱ ストップウォッチ</a>
+      <a href="index.html" class="nav-link active">⏰ &nbsp;アラーム</a>
+      <a href="stopwatch.html" class="nav-link">⏱ &nbsp;ストップウォッチ</a>
     </nav>
 
     <div class="clock-section">
@@ -22,7 +22,7 @@
       <h2 class="section-title">アラーム設定</h2>
       <div class="input-row">
         <input type="time" id="alarm-input" class="alarm-input" />
-        <button id="set-btn" class="btn btn-primary" onclick="setAlarm()">セット</button>
+        <button id="set-btn" class="btn btn-primary" onclick="setAlarm()">追加</button>
       </div>
     </div>
 
@@ -30,10 +30,10 @@
 
     <div id="ringing-overlay" class="ringing-overlay hidden">
       <div class="ringing-card">
-        <div class="bell-icon">🔔</div>
+        <span class="bell-icon">🔔</span>
         <p class="ringing-time" id="ringing-time"></p>
-        <p class="ringing-label">アラーム！</p>
-        <button class="btn btn-stop" onclick="stopAlarm()">止める</button>
+        <p class="ringing-label">アラーム</p>
+        <button class="btn-stop" onclick="stopAlarm()">止める</button>
       </div>
     </div>
   </div>

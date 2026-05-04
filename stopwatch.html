@@ -5,72 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Stopwatch</title>
   <link rel="stylesheet" href="style.css" />
-  <style>
-    .sw-display {
-      font-size: 80px;
-      font-weight: 200;
-      letter-spacing: 4px;
-      color: #e0e0ff;
-      text-align: center;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-    }
-    .sw-ms {
-      font-size: 40px;
-      color: #6060a0;
-    }
-    .sw-controls {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      margin-top: 32px;
-    }
-    .btn-sw {
-      padding: 14px 32px;
-      font-size: 16px;
-      border-radius: 12px;
-      border: none;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.15s, transform 0.1s;
-    }
-    .btn-sw:active { transform: scale(0.96); }
-    .btn-start  { background: #5555cc; color: #fff; }
-    .btn-stop   { background: #cc3355; color: #fff; }
-    .btn-reset  { background: #1a1a2e; color: #8080b0; border: 1px solid #2a2a4a; }
-    .btn-lap    { background: #1a1a2e; color: #8080b0; border: 1px solid #2a2a4a; }
-    .btn-sw:hover { opacity: 0.85; }
-    .btn-sw:disabled { opacity: 0.3; cursor: default; }
-
-    .lap-list {
-      margin-top: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 240px;
-      overflow-y: auto;
-    }
-    .lap-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #1a1a2e;
-      border-radius: 10px;
-      padding: 12px 20px;
-      animation: slideIn 0.2s ease;
-    }
-    .lap-num  { font-size: 13px; color: #6060a0; letter-spacing: 1px; }
-    .lap-time { font-size: 22px; font-weight: 300; color: #e0e0ff; letter-spacing: 2px; font-variant-numeric: tabular-nums; }
-    .lap-diff { font-size: 13px; color: #6060a0; }
-    .lap-item.fastest .lap-time { color: #55cc88; }
-    .lap-item.slowest  .lap-time { color: #cc5555; }
-  </style>
 </head>
 <body>
   <div class="container">
     <nav class="nav">
-      <a href="index.html" class="nav-link">⏰ アラーム</a>
-      <a href="stopwatch.html" class="nav-link active">⏱ ストップウォッチ</a>
+      <a href="index.html" class="nav-link">⏰ &nbsp;アラーム</a>
+      <a href="stopwatch.html" class="nav-link active">⏱ &nbsp;ストップウォッチ</a>
     </nav>
 
     <div class="clock-section">
@@ -80,10 +20,11 @@
     </div>
 
     <div class="alarm-section">
+      <h2 class="section-title">コントロール</h2>
       <div class="sw-controls">
-        <button id="btn-start" class="btn-sw btn-start" onclick="startStop()">スタート</button>
-        <button id="btn-lap"   class="btn-sw btn-lap"   onclick="lap()" disabled>ラップ</button>
-        <button id="btn-reset" class="btn-sw btn-reset" onclick="reset()" disabled>リセット</button>
+        <button id="btn-start" class="btn-sw btn-sw-start btn-sw-main" onclick="startStop()">スタート</button>
+        <button id="btn-lap"   class="btn-sw" onclick="lap()" disabled>ラップ</button>
+        <button id="btn-reset" class="btn-sw" onclick="reset()" disabled>リセット</button>
       </div>
     </div>
 
@@ -129,19 +70,20 @@
     }
 
     function startStop() {
+      const btn = document.getElementById('btn-start');
       if (!running) {
         startTime = Date.now() - elapsed;
         rafId = requestAnimationFrame(tick);
         running = true;
-        document.getElementById('btn-start').textContent = '一時停止';
-        document.getElementById('btn-start').className = 'btn-sw btn-stop';
+        btn.textContent = '一時停止';
+        btn.className = 'btn-sw btn-sw-pause btn-sw-main';
         document.getElementById('btn-lap').disabled = false;
         document.getElementById('btn-reset').disabled = false;
       } else {
         cancelAnimationFrame(rafId);
         running = false;
-        document.getElementById('btn-start').textContent = 'スタート';
-        document.getElementById('btn-start').className = 'btn-sw btn-start';
+        btn.textContent = 'スタート';
+        btn.className = 'btn-sw btn-sw-start btn-sw-main';
       }
     }
 
@@ -161,8 +103,9 @@
       laps = [];
       render(0);
       renderLaps();
-      document.getElementById('btn-start').textContent = 'スタート';
-      document.getElementById('btn-start').className = 'btn-sw btn-start';
+      const btn = document.getElementById('btn-start');
+      btn.textContent = 'スタート';
+      btn.className = 'btn-sw btn-sw-start btn-sw-main';
       document.getElementById('btn-lap').disabled = true;
       document.getElementById('btn-reset').disabled = true;
     }
